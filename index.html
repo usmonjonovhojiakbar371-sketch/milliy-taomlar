@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O'zbegim — Milliy Taomlar Restorani</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-content">
+            <div class="logo">🍲 O'zbegim<span>Taomlar</span></div>
+            <nav>
+                <a href="#home">Bosh sahifa</a>
+                <a href="#menu">Menyu</a>
+                <a href="#sets">To'plamlar</a>
+                <a href="#calculator">Buyurtma va Bron</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>O'zbek milliy taomlari va mehmondo'stlik portali</h1>
+            <p>An'anaviy retseptlar asosida tayyorlangan lazzatli taomlar, oilaviy to'plamlar va tezkor buyurtma xizmati.</p>
+            <div class="hero-btns">
+                <a href="#menu" class="btn btn-primary">Taomlar menyusi</a>
+                <a href="#calculator" class="btn btn-secondary">Stol band qilish</a>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="icon">🍛</span>
+                    <h3>45+ xil</h3>
+                    <p>Milliy taomlar</p>
+                </div>
+                <div class="stat-card">
+                    <span class="icon">⭐</span>
+                    <h3>4.9 / 5.0</h3>
+                    <p>Mijozlar bahosi</p>
+                </div>
+                <div class="stat-card">
+                    <span class="icon">🚚</span>
+                    <h3>35 daqiqa</h3>
+                    <p>O'rtacha yetkazish</p>
+                </div>
+                <div class="stat-card">
+                    <span class="icon">👨‍🍳</span>
+                    <h3>15 yil</h3>
+                    <p>Oshpazlar tajribasi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="section">
+        <div class="container">
+            <h2>Milliy taomlar menyusi</h2>
+            <div class="filter-buttons" id="menu-filters">
+                <button class="filter-btn active" data-filter="all">Barchasi</button>
+                <button class="filter-btn" data-filter="quyuq">Quyuq taomlar</button>
+                <button class="filter-btn" data-filter="suyuq">Suyuq taomlar</button>
+                <button class="filter-btn" data-filter="shirinlik">Pishiriq va ichimliklar</button>
+            </div>
+            <div class="cards-grid" id="menu-container"></div>
+        </div>
+    </section>
+
+    <section id="sets" class="section bg-light">
+        <div class="container">
+            <h2>Maxsus oilaviy va bayram to'plamlari</h2>
+            <div class="filter-buttons" id="set-filters">
+                <button class="filter-btn active" data-filter="all">Barchasi</button>
+                <button class="filter-btn" data-filter="hamyonbop">Hamyonbop</button>
+                <button class="filter-btn" data-filter="oilaviy">Katta oila uchun</button>
+            </div>
+            <div class="cards-grid" id="sets-container"></div>
+        </div>
+    </section>
+
+    <section id="calculator" class="section">
+        <div class="container">
+            <h2>Onlayn hisob-kitob va stol band qilish</h2>
+            <div class="calc-grid">
+                
+                <div class="calc-card">
+                    <h3>🧾 Buyurtma narxi kalkulyatori</h3>
+                    <label for="dish-select">Taomni tanlang:</label>
+                    <select id="dish-select">
+                        <option value="35000">To'y oshi (1 porsiya) — 35 000 so'm</option>
+                        <option value="42000">Qozon kabob — 42 000 so'm</option>
+                        <option value="28000">Mastava — 28 000 so'm</option>
+                        <option value="12000">Tandir somsa (1 dona) — 12 000 so'm</option>
+                        <option value="32000">Norin — 32 000 so'm</option>
+                    </select>
+
+                    <label for="portion-count">Porsiya soni:</label>
+                    <input type="number" id="portion-count" value="2" min="1" max="50">
+
+                    <label for="delivery-type">Xizmat turi:</label>
+                    <select id="delivery-type">
+                        <option value="0">Restoranning o'zida (Bepul)</option>
+                        <option value="15000">Shahar ichida yetkazib berish (+15 000 so'm)</option>
+                    </select>
+
+                    <div class="result-box">
+                        Jami to'lov: <strong id="order-total">70 000 so'm</strong>
+                    </div>
+                </div>
+
+                <div class="calc-card">
+                    <h3>🪑 Stol band qilish (Bron)</h3>
+                    <label for="guest-name">Ismingiz:</label>
+                    <input type="text" id="guest-name" placeholder="Masalan: Azizbek">
+
+                    <label for="guest-count">Mehmonlar soni:</label>
+                    <input type="number" id="guest-count" value="4" min="1" max="30">
+
+                    <label for="booking-time">Kelish vaqti:</label>
+                    <input type="time" id="booking-time" value="19:00">
+
+                    <button id="book-btn" class="btn btn-primary full-width">Stolni band qilish</button>
+                    <div class="result-box" id="booking-status">
+                        Holat: Ma'lumotlarni kiriting
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p><strong>Mustaqil ish:</strong> Restoran va milliy taomlar web-sayti | 2026</p>
+        </div>
+    </footer>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3 id="modal-title"></h3>
+            <p id="modal-desc"></p>
+            <div class="modal-price" id="modal-price"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
